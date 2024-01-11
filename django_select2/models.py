@@ -4,7 +4,7 @@ from __future__ import unicode_literals
 import six
 
 from django.db import models
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 
 
 @six.python_2_unicode_compatible
@@ -14,4 +14,4 @@ class KeyMap(models.Model):
     accessed_on = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return force_text("%s => %s" % (self.key, self.value))
+        return force_str("%s => %s" % (self.key, self.value))

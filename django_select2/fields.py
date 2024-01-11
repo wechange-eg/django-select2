@@ -91,8 +91,8 @@ from django.core import validators
 from django.core.exceptions import ValidationError
 from django.forms.models import ModelChoiceIterator
 from django.db.models import Q
-from django.utils.translation import ugettext_lazy as _
-from django.utils.encoding import smart_text, force_text
+from django.utils.translation import gettext_lazy as _
+from django.utils.encoding import smart_str, force_str
 
 from .widgets import (Select2Widget, Select2MultipleWidget, HeavySelect2Widget,
     HeavySelect2MultipleWidget, AutoHeavySelect2Widget,
@@ -180,7 +180,7 @@ class ModelResultJsonMixin(object):
         :return: The label string.
         :rtype: :py:obj:`unicode`
         """
-        return smart_text(obj)
+        return smart_str(obj)
 
     def extra_data_from_instance(self, obj):
         """
@@ -561,9 +561,9 @@ class HeavyChoiceField(ChoiceMixin, forms.Field):
             raise ValidationError(self.error_messages['invalid_choice'] % {'value': value})
 
     def valid_value(self, value):
-        uvalue = smart_text(value)
+        uvalue = smart_str(value)
         for k, v in self.choices:
-            if uvalue == smart_text(k):
+            if uvalue == smart_str(k):
                 return True
         return self.validate_value(value)
 
@@ -573,7 +573,7 @@ class HeavyChoiceField(ChoiceMixin, forms.Field):
 
         Sub-classes should override this if they do not want Unicode values.
         """
-        return smart_text(value)
+        return smart_str(value)
 
     def validate_value(self, value):
         """
@@ -745,7 +745,7 @@ class HeavyModelSelect2TagField(HeavySelect2FieldBaseMixin, ModelMultipleChoiceF
                 new_values.append(pk)
 
         for val in new_values:
-            value.append(self.create_new_value(force_text(val)))
+            value.append(self.create_new_value(force_str(val)))
 
         # Usually new_values will have list of new tags, but if the tag is
         # suppose of type int then that could be interpreted as valid pk
@@ -753,9 +753,9 @@ class HeavyModelSelect2TagField(HeavySelect2FieldBaseMixin, ModelMultipleChoiceF
         # Below we find such tags and create them, by check if the pk
         # actually exists.
         qs = self.queryset.filter(**{'%s__in' % key: value})
-        pks = set([force_text(getattr(o, key)) for o in qs])
+        pks = set([force_str(getattr(o, key)) for o in qs])
         for i in range(0, len(value)):
-            val = force_text(value[i])
+            val = force_str(value[i])
             if val not in pks:
                 value[i] = self.create_new_value(val)
         # Since this overrides the inherited ModelChoiceField.clean
@@ -875,13 +875,13 @@ class AutoModelSelect2TagField(ModelResultJsonMixin, AutoViewFieldMixin, HeavyMo
 
     Example::
 
-        from django.utils.encoding import force_text, python_2_unicode_compatible
+        from django.utils.encoding import force_str, python_2_unicode_compatible
 
         @python_2_unicode_compatible
         class Tag(models.Model):
             tag = models.CharField(max_length=10, unique=True)
             def __str__(self):
-                return force_text(self.tag)
+                return force_str(self.tag)
 
         class TagField(AutoModelSelect2TagField):
             queryset = Tag.objects

@@ -8,7 +8,7 @@ import re
 import six
 import threading
 
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 
 logger = logging.getLogger(__name__)
 
@@ -90,7 +90,7 @@ def extract_some_key_val(dct, keys):
 
 
 def convert_to_js_str(val):
-    val = force_text(val).replace('\'', '\\\'')
+    val = force_str(val).replace('\'', '\\\'')
     return u"'%s'" % val
 
 
@@ -115,7 +115,7 @@ def convert_py_to_js_data(val, id_):
     if isinstance(val, bool):
         return u'true' if val else u'false'
     elif isinstance(val, six.integer_types + (float,)):
-        return force_text(val)
+        return force_str(val)
     elif isinstance(val, JSFunctionInContext):
         return u"django_select2.runInContextHelper(%s, '%s')" % (val, id_)
     elif isinstance(val, JSVar):

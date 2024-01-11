@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import unicode_literals
 
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 
 from django_select2 import AutoSelect2MultipleField, AutoModelSelect2MultipleField
 from django_select2 import NO_ERR_RESP
@@ -33,7 +33,7 @@ class GetSearchTestField(AutoSelect2MultipleField):
         the referenced value and the shown value
         In this particular example, the referenced value and the shown value are the same
         """
-        return force_text(value)
+        return force_str(value)
 
 
 class GetModelSearchTestField(AutoModelSelect2MultipleField):

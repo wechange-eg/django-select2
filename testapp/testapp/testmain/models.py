@@ -4,7 +4,7 @@ from __future__ import unicode_literals
 from six import python_2_unicode_compatible
 
 from django.db import models
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 
 
 @python_2_unicode_compatible
@@ -12,7 +12,7 @@ class ClassRoom(models.Model):
     number = models.CharField(max_length=4)
 
     def __str__(self):
-        return force_text(self.number)
+        return force_str(self.number)
 
 
 @python_2_unicode_compatible
@@ -20,7 +20,7 @@ class Lab(models.Model):
     name = models.CharField(max_length=10)
 
     def __str__(self):
-        return force_text(self.name)
+        return force_str(self.name)
 
 
 @python_2_unicode_compatible
@@ -30,7 +30,7 @@ class Dept(models.Model):
     allotted_labs = models.ManyToManyField(Lab)
 
     def __str__(self):
-        return force_text(self.name)
+        return force_str(self.name)
 
 
 @python_2_unicode_compatible
@@ -41,7 +41,7 @@ class Employee(models.Model):
     manager = models.ForeignKey('Employee', null=True, blank=True, on_delete=models.CASCADE)
 
     def __str__(self):
-        return force_text(self.name)
+        return force_str(self.name)
 
 
 @python_2_unicode_compatible
@@ -49,7 +49,7 @@ class Word(models.Model):
     word = models.CharField(max_length=15)
 
     def __str__(self):
-        return force_text(self.word)
+        return force_str(self.word)
 
 
 @python_2_unicode_compatible
@@ -62,7 +62,7 @@ class Tag(models.Model):
     tag = models.CharField(max_length=10, unique=True)
 
     def __str__(self):
-        return force_text(self.tag)
+        return force_str(self.tag)
 
 
 @python_2_unicode_compatible
@@ -72,7 +72,7 @@ class Question(models.Model):
     tags = models.ManyToManyField(Tag)
 
     def __str__(self):
-        return force_text(self.question)
+        return force_str(self.question)
 
 
 @python_2_unicode_compatible
